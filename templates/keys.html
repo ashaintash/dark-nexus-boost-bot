@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Nexus - Key Information</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-hover: #6d28d9;
+            --accent: #5b21b6;
+            --accent-hover: #4c1d95;
+            --bg: #000000;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --text-secondary: #cbd5e1;
+            --shadow: rgba(124, 58, 237, 0.2);
+            --glow: rgba(124, 58, 237, 0.4);
+            --transition: all 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg);
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.6s ease-out;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            animation: slideIn 0.5s ease-out;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            animation: expandWidth 0.8s ease-out forwards;
+            animation-delay: 0.3s;
+        }
+        
+        .logo span {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text);
+            animation: fadeIn 0.6s ease-out;
+            animation-delay: 0.1s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            animation: fadeIn 0.6s ease-out;
+            animation-delay: 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            animation: slideIn 0.5s ease-out;
+            animation-delay: 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card-header {
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.3s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .card-header-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .card-header i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .card-title {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .features {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            justify-content: flex-start;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.35s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .feature {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: rgba(124, 58, 237, 0.15);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            color: var(--text-secondary);
+        }
+
+        .feature:hover {
+            background-color: rgba(124, 58, 237, 0.25);
+            border-color: rgba(124, 58, 237, 0.4);
+        }
+
+        .feature i {
+            color: var(--primary);
+            font-size: 11px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.4s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        .input-group input {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 18px 20px;
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 500;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+            transition: var(--transition);
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+            border-color: var(--primary);
+            box-shadow: 0 12px 35px rgba(124, 58, 237, 0.2);
+        }
+        
+        .input-group input:focus::placeholder {
+            opacity: 0.5;
+            transform: translateX(5px);
+        }
+        
+        button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.5s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.4s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--glow);
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+
+        /* Key Info Styles */
+        .key-info {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.5s ease-out;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            animation-delay: 0.6s;
+        }
+
+        .key-info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .key-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .key-info-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .key-info-value {
+            font-weight: 500;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .key-valid {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .key-invalid {
+            color: #f43f5e;
+            font-weight: 600;
+        }
+
+        /* Spoiler styles for the key */
+        .key-spoiler {
+            background-color: rgba(124, 58, 237, 0.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .key-spoiler::after {
+            content: "Click to reveal";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.8);
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            font-weight: 600;
+        }
+
+        .key-spoiler.revealed::after {
+            opacity: 0;
+        }
+
+        .key-spoiler-content {
+            opacity: 0;
+            filter: blur(8px);
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+        }
+
+        .key-spoiler.revealed .key-spoiler-content, 
+        .key-spoiler:hover .key-spoiler-content {
+            opacity: 1;
+            filter: blur(0);
+        }
+
+        .key-spoiler:hover::after, 
+        .key-spoiler.revealed::after {
+            opacity: 0;
+        }
+
+        .key-spoiler:hover {
+            background-color: rgba(124, 58, 237, 0.3);
+            border-color: rgba(124, 58, 237, 0.5);
+        }
+
+        /* Popup styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .popup-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transform: scale(0.9);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+        
+        .popup-overlay.active .popup-card {
+            transform: scale(1);
+        }
+        
+        .popup-error {
+            border-top: 3px solid #f43f5e;
+        }
+        
+        .popup-success {
+            border-top: 3px solid #10b981;
+        }
+        
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .popup-title {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .popup-title i.fa-times-circle {
+            color: #f43f5e;
+        }
+        
+        .popup-title i.fa-check-circle {
+            color: #10b981;
+        }
+        
+        .popup-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            width: auto;
+            transition: var(--transition);
+        }
+        
+        .popup-close:hover {
+            color: var(--text);
+            transform: rotate(90deg);
+            background: none;
+            box-shadow: none;
+        }
+        
+        .popup-content {
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .popup-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .popup-button.error {
+            background-color: rgba(244, 63, 94, 0.2);
+            color: #fb7185;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        
+        .popup-button.success {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .popup-button:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.8s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        .help-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .help-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .help-link:hover {
+            color: var(--primary);
+        }
+        
+        .help-link:hover::after {
+            width: 100%;
+        }
+        
+        .copyright {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 10px;
+            opacity: 0.7;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.9s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 40px 30px;
+                max-width: 100%;
+            }
+
+            .card-header-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .features {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .feature {
+                font-size: 10px;
+                padding: 5px 10px;
+            }
+
+            .feature i {
+                font-size: 10px;
+            }
+
+            .card-title {
+                font-size: 24px;
+            }
+
+            .input-group input {
+                padding: 16px 18px;
+                font-size: 15px;
+            }
+
+            button {
+                padding: 16px;
+                font-size: 15px;
+            }
+
+            .key-info {
+                padding: 20px;
+            }
+
+            .popup-card {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .input-group input {
+                padding: 14px 16px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 14px;
+                font-size: 14px;
+            }
+
+            .key-info {
+                padding: 18px;
+            }
+
+            .features {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .feature {
+                font-size: 9px;
+                padding: 4px 8px;
+            }
+
+            .feature i {
+                font-size: 9px;
+            }
+
+            .popup-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Setting <span>Guide</span></div>
+        <h1>Key Information Panel</h1>
+        <p class="subtitle">Check the validity and details of your boost key</p>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <div class="card-header-top">
+                <i class="fas fa-key"></i>
+                <h2 class="card-title">Check Key Information</h2>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-search"></i> Key Verification
+                </div>
+                <div class="feature">
+                    <i class="fas fa-info-circle"></i> Instant Results
+                </div>
+            </div>
+        </div>
+        
+        <form action="/panel/keys" method="GET" id="keyCheckForm" novalidate>
+            <div class="input-group">
+                <input type="text" id="key" name="key" placeholder="Enter your key to verify" required>
+            </div>
+            
+            <button type="submit">Verify Key</button>
+        </form>
+        
+        {% if key_info %}
+        <div class="key-info">
+            <div class="key-info-item">
+                <span class="key-info-label">Key:</span>
+                <span class="key-info-value">
+                    <span class="key-spoiler" id="keySpoiler">
+                        <span class="key-spoiler-content">{{ key_info.key }}</span>
+                    </span>
+                </span>
+            </div>
+            <div class="key-info-item">
+                <span class="key-info-label">Status:</span>
+                <span class="key-info-value {% if key_info.valid %}key-valid{% else %}key-invalid{% endif %}">
+                    {% if key_info.valid %}
+                        <i class="fas fa-check-circle"></i> Valid
+                    {% else %}
+                        <i class="fas fa-times-circle"></i> Invalid
+                    {% endif %}
+                </span>
+            </div>
+            {% if key_info.valid %}
+            <div class="key-info-item">
+                <span class="key-info-label">Boost Amount:</span>
+                <span class="key-info-value">{{ key_info.amount }} boosts</span>
+            </div>
+            <div class="key-info-item">
+                <span class="key-info-label">Duration:</span>
+                <span class="key-info-value">{{ key_info.months }} month{% if key_info.months > 1 %}s{% endif %}</span>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Popup Notification -->
+    <div id="popup-overlay" class="popup-overlay">
+        <div id="popup-card" class="popup-card">
+            <div class="popup-header">
+                <div id="popup-title" class="popup-title"></div>
+                <button id="popup-close" class="popup-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="popup-content" class="popup-content"></div>
+            <button id="popup-button" class="popup-button">OK</button>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <a href="/panel/redeem" class="help-link">Ready to redeem? Go to the redeem panel</a>
+        <p class="copyright">Dark Nexus© All Rights Reserved.</p>
+    </div>
+    
+    {% if error %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            showPopup('error', "{{ error }}");
+        });
+    </script>
+    {% endif %}
+    
+    <script>
+        function showPopup(type, message) {
+            const overlay = document.getElementById('popup-overlay');
+            const card = document.getElementById('popup-card');
+            const title = document.getElementById('popup-title');
+            const content = document.getElementById('popup-content');
+            const button = document.getElementById('popup-button');
+            
+            // Set content based on type
+            if (type === 'error') {
+                title.innerHTML = '<i class="fas fa-times-circle"></i> Error';
+                card.classList.add('popup-error');
+                button.classList.add('error');
+            } else {
+                title.innerHTML = '<i class="fas fa-check-circle"></i> Success';
+                card.classList.add('popup-success');
+                button.classList.add('success');
+            }
+            
+            content.textContent = message;
+            overlay.classList.add('active');
+            
+            // Close events
+            document.getElementById('popup-close').addEventListener('click', closePopup);
+            document.getElementById('popup-button').addEventListener('click', closePopup);
+        }
+        
+        function closePopup() {
+            document.getElementById('popup-overlay').classList.remove('active');
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Remove key parameter from URL without refreshing
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('key')) {
+                // Keep the key info displayed but clean the URL
+                url.searchParams.delete('key');
+                window.history.replaceState({}, document.title, url.pathname);
+            }
+            
+            // Existing code for form validation
+            const form = document.getElementById('keyCheckForm');
+            
+            form.addEventListener('submit', function(event) {
+                const keyInput = document.getElementById('key');
+                
+                if (!keyInput.value.trim()) {
+                    event.preventDefault();
+                    showPopup('error', 'Please enter a key to check');
+                }
+            });
+            
+            // New code for key spoiler
+            const keySpoiler = document.getElementById('keySpoiler');
+            if (keySpoiler) {
+                keySpoiler.addEventListener('click', function() {
+                    this.classList.toggle('revealed');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

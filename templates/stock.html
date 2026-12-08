@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Nexus - Token Stock</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-hover: #6d28d9;
+            --accent: #5b21b6;
+            --accent-hover: #4c1d95;
+            --bg: #000000;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --text-secondary: #cbd5e1;
+            --shadow: rgba(124, 58, 237, 0.2);
+            --glow: rgba(124, 58, 237, 0.4);
+            --transition: all 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg);
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.6s ease-out;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            animation: slideIn 0.5s ease-out;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            animation: expandWidth 0.8s ease-out forwards;
+            animation-delay: 0.3s;
+        }
+        
+        .logo span {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text);
+            animation: fadeIn 0.6s ease-out;
+            animation-delay: 0.1s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            animation: fadeIn 0.6s ease-out;
+            animation-delay: 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            animation: slideIn 0.5s ease-out;
+            animation-delay: 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card-header {
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.3s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .card-header-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .card-header i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .card-title {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .features {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            justify-content: flex-start;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.35s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .feature {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: rgba(124, 58, 237, 0.15);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            color: var(--text-secondary);
+        }
+
+        .feature:hover {
+            background-color: rgba(124, 58, 237, 0.25);
+            border-color: rgba(124, 58, 237, 0.4);
+        }
+
+        .feature i {
+            color: var(--primary);
+            font-size: 11px;
+        }
+        
+        .stock-info {
+            margin-bottom: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+            border-radius: 16px;
+            animation: fadeIn 0.5s ease-out;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .stock-info:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.15);
+        }
+        
+        .stock-info:nth-of-type(1) {
+            animation-delay: 0.4s;
+        }
+        
+        .stock-info:nth-of-type(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .stock-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+        }
+        
+        .stock-title i {
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .stock-data {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+        
+        .stock-data-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .stock-data-value {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text);
+        }
+        
+        .stock-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .stock-status i {
+            font-size: 12px;
+        }
+        
+        .status-available {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .status-low {
+            background-color: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        
+        .status-out {
+            background-color: rgba(244, 63, 94, 0.2);
+            color: #fb7185;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.6s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+        
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.4s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 8px 25px var(--glow);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.8s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+        
+        .help-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .help-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .help-link:hover {
+            color: var(--primary);
+        }
+        
+        .help-link:hover::after {
+            width: 100%;
+        }
+        
+        .copyright {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 10px;
+            opacity: 0.7;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.9s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 40px 30px;
+                max-width: 100%;
+            }
+
+            .card-header-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .features {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .feature {
+                font-size: 10px;
+                padding: 5px 10px;
+            }
+
+            .feature i {
+                font-size: 10px;
+            }
+
+            .card-title {
+                font-size: 24px;
+            }
+
+            .stock-info {
+                padding: 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                padding: 14px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .stock-info {
+                padding: 18px;
+            }
+
+            .stock-title {
+                font-size: 16px;
+            }
+
+            .features {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .feature {
+                font-size: 9px;
+                padding: 4px 8px;
+            }
+
+            .feature i {
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Setting <span>Guide</span></div>
+        <h1>#1 Boost Bot Stock Panel</h1>
+        <p class="subtitle">Check real-time token availability for your Discord server boosts</p>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <div class="card-header-top">
+                <i class="fas fa-database"></i>
+                <h2 class="card-title">Current Token Stock</h2>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-bolt"></i> Real-time Updates
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i> Live Stock
+                </div>
+            </div>
+        </div>
+        
+        <div class="stock-info">
+            <div class="stock-title">
+                <i class="fas fa-calendar-day"></i> 1 Month Tokens
+            </div>
+            <div class="stock-data">
+                <span class="stock-data-label">Available Tokens:</span>
+                <span class="stock-data-value">{{ stock_1m }}</span>
+            </div>
+            <div class="stock-data">
+                <span class="stock-data-label">Available Boosts:</span>
+                <span class="stock-data-value">{{ boosts_1m }}</span>
+            </div>
+            <div class="stock-status status-1m">
+                {{ stock_1m_status }}
+            </div>
+        </div>
+        
+        <div class="stock-info">
+            <div class="stock-title">
+                <i class="fas fa-calendar-alt"></i> 3 Month Tokens
+            </div>
+            <div class="stock-data">
+                <span class="stock-data-label">Available Tokens:</span>
+                <span class="stock-data-value">{{ stock_3m }}</span>
+            </div>
+            <div class="stock-data">
+                <span class="stock-data-label">Available Boosts:</span>
+                <span class="stock-data-value">{{ boosts_3m }}</span>
+            </div>
+            <div class="stock-status status-3m">
+                {{ stock_3m_status }}
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <a href="/panel/redeem" class="btn btn-primary">Redeem Key</a>
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <a href="#" class="help-link">Need to purchase a key? Contact support</a>
+        <p class="copyright">Dark Nexus© All Rights Reserved.</p>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set status classes based on stock levels
+            const status1m = document.querySelector('.status-1m');
+            const status3m = document.querySelector('.status-3m');
+            
+            // Get stock values
+            const stock1m = parseInt('{{ stock_1m }}');
+            const stock3m = parseInt('{{ stock_3m }}');
+            
+            // Update 1-month status
+            if (status1m) {
+                if (stock1m <= 0) {
+                    status1m.classList.add('status-out');
+                    status1m.innerHTML = '<i class="fas fa-times-circle"></i> Out of Stock';
+                } else if (stock1m < 10) {
+                    status1m.classList.add('status-low');
+                    status1m.innerHTML = '<i class="fas fa-exclamation-circle"></i> Low Stock';
+                } else {
+                    status1m.classList.add('status-available');
+                    status1m.innerHTML = '<i class="fas fa-check-circle"></i> Available';
+                }
+            }
+            
+            // Update 3-month status
+            if (status3m) {
+                if (stock3m <= 0) {
+                    status3m.classList.add('status-out');
+                    status3m.innerHTML = '<i class="fas fa-times-circle"></i> Out of Stock';
+                } else if (stock3m < 10) {
+                    status3m.classList.add('status-low');
+                    status3m.innerHTML = '<i class="fas fa-exclamation-circle"></i> Low Stock';
+                } else {
+                    status3m.classList.add('status-available');
+                    status3m.innerHTML = '<i class="fas fa-check-circle"></i> Available';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

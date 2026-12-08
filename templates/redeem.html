@@ -1,0 +1,1324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Nexus - Key Redemption</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-hover: #6d28d9;
+            --accent: #5b21b6;
+            --accent-hover: #4c1d95;
+            --bg: #000000;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --text-secondary: #cbd5e1;
+            --shadow: rgba(124, 58, 237, 0.2);
+            --glow: rgba(124, 58, 237, 0.4);
+            --transition: all 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 2px rgba(124, 58, 237, 0.3); }
+            50% { box-shadow: 0 0 8px rgba(124, 58, 237, 0.4); }
+            100% { box-shadow: 0 0 2px rgba(124, 58, 237, 0.3); }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.6s ease-out;
+            overflow-x: hidden;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            animation: slideIn 0.5s ease-out;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            animation: expandWidth 0.8s ease-out forwards;
+            animation-delay: 0.3s;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .logo span {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text);
+            animation: fadeIn 0.6s ease-out;
+            animation-delay: 0.1s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            animation: fadeIn 0.6s ease-out;
+            animation-delay: 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .features {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            justify-content: flex-start;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.35s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .feature {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: rgba(124, 58, 237, 0.15);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            color: var(--text-secondary);
+        }
+
+        .feature:hover {
+            background-color: rgba(124, 58, 237, 0.25);
+            border-color: rgba(124, 58, 237, 0.4);
+        }
+
+        .feature i {
+            color: var(--primary);
+            font-size: 11px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 24px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            animation: slideIn 0.5s ease-out;
+            animation-delay: 0.2s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            position: relative;
+            overflow: visible;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card.panel-open {
+            transform: translateX(-150px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.3s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .card-header-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card-header i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .card-title {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .input-group:nth-of-type(1) {
+            animation-delay: 0.4s;
+        }
+
+        .input-group:nth-of-type(2) {
+            animation-delay: 0.5s;
+        }
+
+        .input-group:nth-of-type(3) {
+            animation-delay: 0.6s;
+        }
+
+        .input-group input {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            color: var(--text);
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        /* Special styling for key input */
+        .input-group:first-of-type input {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 18px 20px;
+            font-size: 16px;
+            font-weight: 500;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .input-group:first-of-type input::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 14px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary), rgba(124, 58, 237, 0.8));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .input-group:first-of-type input:focus {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+            box-shadow: 0 12px 35px rgba(124, 58, 237, 0.2);
+        }
+
+        .input-group:first-of-type input:focus::before {
+            opacity: 1;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+        }
+
+        .input-group input:focus::placeholder {
+            opacity: 0.5;
+            transform: translateX(5px);
+        }
+
+        .input-error {
+            position: absolute;
+            left: 0;
+            bottom: -18px;
+            font-size: 12px;
+            color: #f43f5e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .input-error i {
+            font-size: 10px;
+        }
+
+        .input-group input:invalid:not(:focus):not(:placeholder-shown),
+        .input-group input.error {
+            border-color: #f43f5e;
+        }
+
+        .input-group input:invalid:not(:focus):not(:placeholder-shown) + .input-error {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        button {
+            width: 60%;
+            max-width: 300px;
+            margin: 0 auto;
+            display: block;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.7s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.4s ease;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--glow);
+        }
+
+        button:hover::before {
+            left: 100%;
+            transition: all 0.4s ease;
+        }
+
+        button.loading {
+            pointer-events: none;
+            position: relative;
+        }
+
+        button.loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            margin: auto;
+            border: 2px solid transparent;
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Popup styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transform: scale(0.9);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .popup-overlay.active .popup-card {
+            transform: scale(1);
+            transition: var(--transition);
+        }
+
+        .popup-error {
+            border-top: 3px solid #f43f5e;
+        }
+
+        .popup-success {
+            border-top: 3px solid #10b981;
+        }
+
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .popup-title {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .popup-title i.fa-times-circle {
+            color: #f43f5e;
+        }
+
+        .popup-title i.fa-check-circle {
+            color: #10b981;
+        }
+
+        .popup-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .popup-close:hover {
+            color: var(--text);
+            transform: rotate(90deg);
+            background: none;
+            box-shadow: none;
+        }
+
+        .popup-content {
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .popup-button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .popup-button.error {
+            background-color: rgba(244, 63, 94, 0.2);
+            color: #fb7185;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        .popup-button.success {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .popup-button:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+        }
+
+        @keyframes popupFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.8s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .help-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            position: relative;
+            display: inline-block;
+        }
+
+        .help-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .help-link:hover {
+            color: var(--primary);
+        }
+
+        .help-link:hover::after {
+            width: 100%;
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 10px;
+            opacity: 0.7;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.9s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .features {
+                gap: 10px;
+            }
+
+            .feature {
+                font-size: 10px;
+                padding: 5px 10px;
+            }
+
+            .feature i {
+                font-size: 10px;
+            }
+
+            .card {
+                padding: 40px 30px;
+                max-width: 100%;
+            }
+
+            .card.panel-open {
+                transform: translateX(-50px);
+            }
+
+            .card-header-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .features {
+                justify-content: center;
+            }
+
+            .card-title {
+                font-size: 24px;
+            }
+
+            .input-group input {
+                padding: 14px;
+                font-size: 14px;
+            }
+
+            .input-group:first-of-type input {
+                padding: 16px 18px;
+                font-size: 15px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            button {
+                padding: 16px;
+                font-size: 15px;
+            }
+
+            .optional-fields-toggle button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .popup-card {
+                width: 95%;
+                padding: 20px;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .help-link {
+                font-size: 13px;
+            }
+
+            .optional-fields-panel {
+                width: 85%;
+                right: -85%;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .features {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .feature {
+                font-size: 9px;
+                padding: 4px 8px;
+            }
+
+            .feature i {
+                font-size: 9px;
+            }
+
+            .input-group input {
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .input-group:first-of-type input {
+                padding: 14px 16px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 14px;
+                font-size: 14px;
+            }
+
+            .popup-card {
+                padding: 15px;
+            }
+        }
+
+        /* Tooltips */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--card-bg);
+            color: var(--text);
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px 12px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .tooltip .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--card-bg) transparent transparent transparent;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .tooltip .tooltip-text {
+                width: 150px;
+                margin-left: -75px;
+                font-size: 11px;
+                padding: 6px 8px;
+            }
+        }
+
+        /* Optional Fields Styles - Side Panel */
+        .button-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease-out;
+            animation-delay: 0.7s;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .optional-fields-toggle {
+            flex-shrink: 0;
+        }
+
+        .optional-fields-toggle button {
+            background: rgba(124, 58, 237, 0.2);
+            border: 1px solid var(--primary);
+            color: white;
+            padding: 18px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .optional-fields-toggle button:hover {
+            background: rgba(124, 58, 237, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--glow);
+        }
+
+        .optional-fields-toggle button i {
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+
+        .optional-fields-toggle button.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-color: transparent;
+        }
+
+        .optional-fields-toggle button.active i {
+            transform: rotate(-90deg);
+        }
+
+        /* Side Panel */
+        .optional-fields-panel {
+            position: fixed;
+            right: -350px;
+            top: 0;
+            height: 100vh;
+            width: 350px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(91, 33, 182, 0.1));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-left: 1px solid var(--card-border);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 99;
+            overflow-y: auto;
+            padding: 40px 30px;
+        }
+
+        .optional-fields-panel.show {
+            right: 0;
+        }
+
+        .optional-fields-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .optional-fields-panel-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .optional-fields-panel-title i {
+            color: var(--primary);
+        }
+
+        .panel-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text);
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .panel-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+            box-shadow: none;
+        }
+
+        .optional-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .optional-fields .input-group {
+            animation: slideInRight 0.4s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .optional-fields .input-group:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .optional-fields .input-group:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .optional-fields .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .optional-fields .input-group input {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px;
+            color: var(--text);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .optional-fields .input-group input:focus {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+        }
+
+        /* Panel overlay for mobile */
+        .panel-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 98;
+        }
+
+        .panel-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Dark <span>Nexus</span></div>
+        <h1>#1 Boost Bot Redeem Panel</h1>
+        <p class="subtitle">Redeem your boost key to enhance your Discord server</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="card-header-top">
+                <i class="fas fa-key"></i>
+                <h2 class="card-title">Redeem Boost Key</h2>
+            </div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-bolt"></i> Instant Delivery
+                </div>
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i> No Watermark
+                </div>
+            </div>
+        </div>
+
+        <form action="/api/sys/redeem" method="POST" id="redeemForm" novalidate>
+            <div class="input-group">
+                <input type="text" id="key" name="key" placeholder="Enter your key" required>
+                <div class="input-error"><i class="fas fa-circle-exclamation"></i> Redeem key is required</div>
+            </div>
+            <div class="input-group">
+                <input type="text" id="invite" name="invite" placeholder="Enter server link" required>
+                <div class="input-error"><i class="fas fa-circle-exclamation"></i> Discord invite is required</div>
+            </div>
+            <div class="input-group">
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                <div class="input-error"><i class="fas fa-circle-exclamation"></i> Valid email is required</div>
+            </div>
+            
+            <div class="button-container">
+                <button type="submit">Redeem Now</button>
+                <div class="optional-fields-toggle">
+                    <button type="button" id="toggleOptionalFields">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Optional Fields</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Optional Fields Side Panel -->
+    <div class="panel-overlay" id="panelOverlay"></div>
+    
+    <div class="optional-fields-panel" id="optionalFieldsPanel">
+        <div class="optional-fields-panel-header">
+            <div class="optional-fields-panel-title">
+                <i class="fas fa-sliders-h"></i>
+                Optional Fields
+            </div>
+            <button class="panel-close" id="panelClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="optional-fields">
+            <div class="input-group">
+                <label for="nickname">Custom Nickname</label>
+                <input type="text" id="nickname" name="nickname" placeholder="Enter custom nickname" form="redeemForm">
+            </div>
+            <div class="input-group">
+                <label for="bio">Custom Bio</label>
+                <input type="text" id="bio" name="bio" placeholder="Enter custom bio" form="redeemForm">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Popup Notification -->
+    <div id="popup-overlay" class="popup-overlay">
+        <div id="popup-card" class="popup-card">
+            <div class="popup-header">
+                <div id="popup-title" class="popup-title"></div>
+                <button id="popup-close" class="popup-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="popup-content" class="popup-content"></div>
+            <button id="popup-button" class="popup-button">OK</button>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <a href="#" class="help-link">Can't find your key? Check your email & invoice page</a>
+        <a href="/panel/keys" class="help-link" style="margin-left: 15px;">Check key information</a>
+        <p class="copyright">Dark Nexus© All Rights Reserved.</p>
+    </div>
+    
+    {% if error %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            showPopup('error', "{{ error }}");
+        });
+    </script>
+    {% endif %}
+    
+    {% if success %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            showPopup('success', "{{ success }}");
+        });
+    </script>
+    {% endif %}
+    
+    <script>
+        function showPopup(type, message) {
+            const overlay = document.getElementById('popup-overlay');
+            const card = document.getElementById('popup-card');
+            const title = document.getElementById('popup-title');
+            const content = document.getElementById('popup-content');
+            const button = document.getElementById('popup-button');
+            
+            // Set content based on type
+            if (type === 'error') {
+                title.innerHTML = '<i class="fas fa-times-circle"></i> Error';
+                card.classList.add('popup-error');
+                button.classList.add('error');
+            } else {
+                title.innerHTML = '<i class="fas fa-check-circle"></i> Success';
+                card.classList.add('popup-success');
+                button.classList.add('success');
+            }
+            
+            content.textContent = message;
+            overlay.classList.add('active');
+            
+            // Close events
+            document.getElementById('popup-close').addEventListener('click', closePopup);
+            document.getElementById('popup-button').addEventListener('click', closePopup);
+        }
+        
+        function closePopup() {
+            document.getElementById('popup-overlay').classList.remove('active');
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Clean up URL if it contains API paths
+            const currentUrl = window.location.href;
+            if (currentUrl.includes('/api/') || currentUrl.includes('sys/redeem')) {
+                // Replace the current URL with the clean panel URL without refreshing
+                const cleanUrl = window.location.origin + '/panel/redeem';
+                window.history.replaceState({}, document.title, cleanUrl);
+            }
+
+            const form = document.getElementById('redeemForm');
+            const optionalFieldsToggle = document.getElementById('toggleOptionalFields');
+            const optionalFieldsPanel = document.getElementById('optionalFieldsPanel');
+            const panelClose = document.getElementById('panelClose');
+            const panelOverlay = document.getElementById('panelOverlay');
+            const card = document.querySelector('.card');
+            
+            function openPanel() {
+                optionalFieldsPanel.classList.add('show');
+                panelOverlay.classList.add('show');
+                card.classList.add('panel-open');
+                optionalFieldsToggle.querySelector('button').classList.add('active');
+            }
+            
+            function closePanel() {
+                optionalFieldsPanel.classList.remove('show');
+                panelOverlay.classList.remove('show');
+                card.classList.remove('panel-open');
+                optionalFieldsToggle.querySelector('button').classList.remove('active');
+            }
+            
+            optionalFieldsToggle.addEventListener('click', function() {
+                if (optionalFieldsPanel.classList.contains('show')) {
+                    closePanel();
+                } else {
+                    openPanel();
+                }
+            });
+            
+            panelClose.addEventListener('click', closePanel);
+            panelOverlay.addEventListener('click', closePanel);
+            
+            // Close panel on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && optionalFieldsPanel.classList.contains('show')) {
+                    closePanel();
+                }
+            });
+            
+            // Real-time validation
+            const keyInput = document.getElementById('key');
+            const emailInput = document.getElementById('email');
+            const inviteInput = document.getElementById('invite');
+
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            function validateInvite(invite) {
+                // Basic Discord invite validation
+                const re = /(https?:\/\/)?(www\.)?(discord\.(gg|com|app)\/)(invite\/)?[a-zA-Z0-9]+/;
+                return re.test(invite);
+            }
+
+            function showFieldError(input, message) {
+                const errorDiv = input.parentElement.querySelector('.input-error');
+                if (message) {
+                    errorDiv.textContent = message;
+                    errorDiv.style.opacity = '1';
+                    errorDiv.style.transform = 'translateY(0)';
+                    input.classList.add('error');
+                } else {
+                    errorDiv.style.opacity = '0';
+                    errorDiv.style.transform = 'translateY(-5px)';
+                    input.classList.remove('error');
+                }
+            }
+
+            keyInput.addEventListener('blur', function() {
+                if (this.value.trim()) {
+                    // Check key validity via API
+                    fetch(`/api/sys/keys?key=${encodeURIComponent(this.value)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (!data.success) {
+                                showFieldError(this, 'Invalid key');
+                            } else {
+                                showFieldError(this, '');
+                            }
+                        })
+                        .catch(() => {
+                            showFieldError(this, 'Error validating key');
+                        });
+                } else {
+                    showFieldError(this, 'Redeem key is required');
+                }
+            });
+
+            emailInput.addEventListener('blur', function() {
+                if (this.value.trim()) {
+                    if (!validateEmail(this.value)) {
+                        showFieldError(this, 'Please enter a valid email');
+                    } else {
+                        showFieldError(this, '');
+                    }
+                } else {
+                    showFieldError(this, 'Valid email is required');
+                }
+            });
+
+            inviteInput.addEventListener('blur', function() {
+                if (this.value.trim()) {
+                    if (!validateInvite(this.value)) {
+                        showFieldError(this, 'Please enter a valid Discord invite');
+                    } else {
+                        showFieldError(this, '');
+                    }
+                } else {
+                    showFieldError(this, 'Discord invite is required');
+                }
+            });
+
+            // Clear errors on input
+            [keyInput, emailInput, inviteInput].forEach(input => {
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('error')) {
+                        showFieldError(this, '');
+                    }
+                });
+            });
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                let isValid = true;
+                const inputs = form.querySelectorAll('input[required]');
+                const submitButton = form.querySelector('button[type="submit"]');
+
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        input.classList.add('error');
+                        isValid = false;
+                    } else {
+                        input.classList.remove('error');
+                    }
+                });
+
+                if (!isValid) {
+                    return;
+                }
+
+                // Show loading state
+                submitButton.classList.add('loading');
+                submitButton.textContent = 'Redeeming...';
+                submitButton.disabled = true;
+
+                // Disable all inputs
+                inputs.forEach(input => input.disabled = true);
+
+                // Prepare form data
+                const formData = new FormData(form);
+
+                // Submit via fetch
+                fetch('/api/sys/redeem', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showPopup('success', data.message || 'Key redeemed successfully!');
+                    } else {
+                        showPopup('error', data.error || 'An error occurred while redeeming the key.');
+                    }
+                })
+                .catch(error => {
+                    showPopup('error', 'Network error. Please try again.');
+                })
+                .finally(() => {
+                    // Reset loading state
+                    submitButton.classList.remove('loading');
+                    submitButton.textContent = 'Redeem Now';
+                    submitButton.disabled = false;
+
+                    // Re-enable inputs
+                    inputs.forEach(input => input.disabled = false);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
